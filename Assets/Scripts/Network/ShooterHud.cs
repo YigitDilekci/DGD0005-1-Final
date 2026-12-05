@@ -238,6 +238,17 @@ public class ShooterHud : MonoBehaviour
             // 150 ms Latency Simulator Toggle (Available on Server or Host/Client for easy testing)
             bool nextLat = GUILayout.Toggle(_simLatency150, "Simulate 150 ms Latency");
             if (nextLat != _simLatency150) ApplyLatencySimulator(nextLat);
+
+            // Server/Host-only Invincibility Toggle for easy dual-screen recording
+            if (_serverState == LocalConnectionState.Started && gs != null)
+            {
+                bool nextInv = GUILayout.Toggle(gs.Invincible.Value, "Invincible (Server/Host Recording)");
+                if (nextInv != gs.Invincible.Value) gs.Invincible.Value = nextInv;
+            }
+            else if (gs != null && gs.Invincible.Value)
+            {
+                GUILayout.Label("<b><color=#55ff88>INVINCIBLE MODE ON</color></b>", bold);
+            }
         }
 
         // --- Controls & Feed ---
@@ -245,7 +256,7 @@ public class ShooterHud : MonoBehaviour
         {
             GUILayout.Space(4);
             GUILayout.Label("Move: WASD | Aim: Mouse | Shoot: LMB/Space | R: Restart");
-            GUILayout.Label("Cheats: G (Score=99) | T (Teleport) | X (10x Spam)");
+            GUILayout.Label("Cheats: G (Score=99) | T (Teleport) | X (Spam) | I (Invincible)");
         }
 
         if (gs != null && gs.Feed.Count > 0)

@@ -18,6 +18,7 @@ public class ArenaGameState : NetworkBehaviour
     public readonly SyncVar<int> Player2Score = new SyncVar<int>(0);
     public readonly SyncVar<float> RemainingSeconds = new SyncVar<float>(180f);
     public readonly SyncVar<bool> MatchOver = new SyncVar<bool>(false);
+    public readonly SyncVar<bool> Invincible = new SyncVar<bool>(false);
     public readonly SyncVar<string> StatusMessage = new SyncVar<string>("Shoot Red Spheres! Survive 3:00!");
     public readonly SyncList<string> Feed = new SyncList<string>();
 

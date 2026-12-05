@@ -226,6 +226,13 @@ public class PlayerShooterController : NetworkBehaviour
             for (int i = 0; i < 10; i++)
                 ServerRequestShoot(_localAimDir);
         }
+
+        // Key I: Direct SyncVar invincibility toggle (Fails on Dedicated / Listen Guest; Succeeds on Listen Host!)
+        if (kb.iKey.wasPressedThisFrame && ArenaGameState.Instance != null)
+        {
+            Debug.Log("[Cheat] Attempting direct invincibility toggle (I)");
+            ArenaGameState.Instance.Invincible.Value = !ArenaGameState.Instance.Invincible.Value;
+        }
     }
 
     [ServerRpc]
