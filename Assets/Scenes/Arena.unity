@@ -901,8 +901,8 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 799111634}
   _networkObjectCache: {fileID: 0}
   enemyPrefab: {fileID: 9217664815154048421, guid: 1e4531da66be688419b146abc0b740fb, type: 3}
-  spawnInterval: 0.75
-  maxEnemies: 35
+  spawnInterval: 0.9
+  maxEnemies: 25
   minDistanceFromPlayers: 10
 --- !u!114 &799111634
 MonoBehaviour:
