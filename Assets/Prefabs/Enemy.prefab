@@ -165,7 +165,7 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 9217664815154048421}
   _networkObjectCache: {fileID: 0}
-  moveSpeed: 4.2
+  moveSpeed: 1.6
   playerTouchRadius: 0.95
 --- !u!114 &1619765176264862263
 MonoBehaviour:
