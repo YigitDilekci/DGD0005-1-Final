@@ -28,10 +28,12 @@ public class PlayerShooterController : NetworkBehaviour
     // Server-only movement & validation state
     private Vector3 _serverMove;
     private Vector3 _serverAim = Vector3.forward;
-    private const double MinInputGap = 0.025;
+    private const double MinInputGap = 0.012;
     private double _lastInputTime = -1;
     private const double MinShootGap = 0.25;
     private double _lastShootTime = -1;
+
+    public static void ResetRejectedCheats() => TotalRejectedCheats = 0;
 
     // Owner-local aim & auto-fire timer
     private Vector3 _localAimDir = Vector3.forward;
@@ -241,12 +243,9 @@ public class PlayerShooterController : NetworkBehaviour
         if (float.IsNaN(moveX) || float.IsNaN(moveZ) || float.IsNaN(aimX) || float.IsNaN(aimZ)) return;
         if (PlayerSlot.Value >= 2 || !IsAlive.Value) return;
 
-        double now = TimeManager.TicksToTime(TimeManager.Tick);
+        double now = Time.unscaledTimeAsDouble;
         if (_lastInputTime >= 0 && now - _lastInputTime < MinInputGap)
-        {
-            TotalRejectedCheats++;
             return;
-        }
         _lastInputTime = now;
 
         Vector3 move = new Vector3(moveX, 0f, moveZ);
@@ -262,7 +261,7 @@ public class PlayerShooterController : NetworkBehaviour
     {
         if (ArenaGameState.Instance == null || bulletPrefab == null) return;
 
-        double now = TimeManager.TicksToTime(TimeManager.Tick);
+        double now = Time.unscaledTimeAsDouble;
         if (_lastShootTime >= 0 && now - _lastShootTime < MinShootGap)
         {
             TotalRejectedCheats++;
