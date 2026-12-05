@@ -9,7 +9,7 @@ public class NetworkEnemy : NetworkBehaviour
 {
     public static readonly List<NetworkEnemy> All = new List<NetworkEnemy>();
 
-    [SerializeField] private float moveSpeed = 4.2f;
+    [SerializeField] private float moveSpeed = 1.6f;
     [SerializeField] private float playerTouchRadius = 0.95f;
 
     public override void OnStartServer()
@@ -36,7 +36,8 @@ public class NetworkEnemy : NetworkBehaviour
 
         if (distSq <= playerTouchRadius * playerTouchRadius)
         {
-            ArenaGameState.Instance.ServerPlayerDied(nearest);
+            if (!ArenaGameState.Instance.Invincible.Value)
+                ArenaGameState.Instance.ServerPlayerDied(nearest);
             return;
         }
 
