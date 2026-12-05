@@ -229,9 +229,11 @@ public class ShooterHud : MonoBehaviour
                 GUILayout.Label($"RTT (Ping): {_nm.TimeManager.RoundTripTime} ms");
             }
             if (_serverState == LocalConnectionState.Started)
-            {
                 GUILayout.Label($"Server Clients: {_nm.ServerManager.Clients.Count} | Enemies: {NetworkEnemy.All.Count}");
-                GUILayout.Label($"Rejected Cheats: {PlayerShooterController.TotalRejectedCheats}");
+            if (_serverState == LocalConnectionState.Started || _clientState == LocalConnectionState.Started)
+            {
+                int rejectedCount = gs != null ? gs.RejectedCheats.Value : PlayerShooterController.TotalRejectedCheats;
+                GUILayout.Label($"Rejected Cheats: {rejectedCount}");
             }
             GUILayout.Label($"Tick: {_nm.TimeManager.Tick}");
 

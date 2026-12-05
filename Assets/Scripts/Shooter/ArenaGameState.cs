@@ -19,6 +19,7 @@ public class ArenaGameState : NetworkBehaviour
     public readonly SyncVar<float> RemainingSeconds = new SyncVar<float>(180f);
     public readonly SyncVar<bool> MatchOver = new SyncVar<bool>(false);
     public readonly SyncVar<bool> Invincible = new SyncVar<bool>(false);
+    public readonly SyncVar<int> RejectedCheats = new SyncVar<int>(0);
     public readonly SyncVar<string> StatusMessage = new SyncVar<string>("Shoot Red Spheres! Survive 3:00!");
     public readonly SyncList<string> Feed = new SyncList<string>();
 
@@ -141,6 +142,7 @@ public class ArenaGameState : NetworkBehaviour
         Player2Score.Value = 0;
         RemainingSeconds.Value = matchDurationSeconds;
         PlayerShooterController.ResetRejectedCheats();
+        RejectedCheats.Value = 0;
         MatchOver.Value = false;
         StatusMessage.Value = "Match Restarted! Shoot Red Spheres!";
         Feed.Clear();
