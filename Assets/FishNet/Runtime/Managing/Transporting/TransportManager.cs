@@ -215,9 +215,7 @@ namespace FishNet.Managing.Transporting
 
             if (_intermediateLayer != null)
                 _intermediateLayer.InitializeOnce(this);
-            #if DEVELOPMENT
             _latencySimulator.Initialize(manager, Transport);
-            #endif
         }
 
         /// <summary>
@@ -677,9 +675,7 @@ namespace FishNet.Managing.Transporting
             OnIterateOutgoingStart?.Invoke();
             int channelCount = CHANNEL_COUNT;
             ulong sentBytes = 0;
-            #if DEVELOPMENT
             bool latencySimulatorEnabled = LatencySimulator.CanSimulate;
-            #endif
             if (asServer)
                 SendAsServer();
             else
@@ -720,11 +716,9 @@ namespace FishNet.Managing.Transporting
                                         ArraySegment<byte> segment = new(bb.Data, 0, bb.Length);
                                         if (HasIntermediateLayer)
                                             segment = ProcessIntermediateOutgoing(segment, false);
-                                        #if DEVELOPMENT
                                         if (latencySimulatorEnabled)
                                             _latencySimulator.AddOutgoing(channel, segment, false, conn.ClientId);
                                         else
-                                            #endif
                                             Transport.SendToClient(channel, segment, conn.ClientId);
                                         sentBytes += (ulong)segment.Count;
                                     }
@@ -795,11 +789,9 @@ namespace FishNet.Managing.Transporting
                                     ArraySegment<byte> segment = new(bb.Data, 0, bb.Length);
                                     if (HasIntermediateLayer)
                                         segment = ProcessIntermediateOutgoing(segment, true);
-                                    #if DEVELOPMENT
                                     if (latencySimulatorEnabled)
                                         _latencySimulator.AddOutgoing(channel, segment);
                                     else
-                                        #endif
                                         Transport.SendToServer(channel, segment);
                                     sentBytes += (ulong)segment.Count;
                                 }
@@ -814,10 +806,8 @@ namespace FishNet.Managing.Transporting
                     _networkTrafficStatistics.AddOutboundSocketData(sentBytes, asServer: false);
             }
 
-            #if DEVELOPMENT
             if (latencySimulatorEnabled)
                 _latencySimulator.IterateOutgoing(asServer);
-            #endif
 
             Transport.IterateOutgoing(asServer);
             OnIterateOutgoingEnd?.Invoke();
