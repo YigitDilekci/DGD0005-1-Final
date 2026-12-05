@@ -107,7 +107,7 @@ public class ShooterHud : MonoBehaviour
         _simLatency150 = enable150Ms;
         if (_nm == null) return;
         var sim = _nm.TransportManager.LatencySimulator;
-        sim.SetLatency(enable150Ms ? 75 : 0); // 75 ms outbound + 75 ms inbound = ~150 ms RTT
+        sim.SetLatency(enable150Ms ? 150 : 0); // 150 ms simulated latency -> ~150 ms RTT when toggled on Server/Host
         sim.SetEnabled(enable150Ms);
     }
 
