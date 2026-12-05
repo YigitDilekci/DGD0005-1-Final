@@ -7,9 +7,9 @@ using UnityEngine;
 public class EnemySpawner : NetworkBehaviour
 {
     [SerializeField] private NetworkObject enemyPrefab;
-    [SerializeField] private float spawnInterval = 0.75f;
-    [SerializeField] private int maxEnemies = 35;
-    [SerializeField] private int spawnPerWave = 2;
+    [SerializeField] private float spawnInterval = 0.9f;
+    [SerializeField] private int maxEnemies = 25;
+    [SerializeField] private int spawnPerWave = 1;
     [SerializeField] private float minDistanceFromPlayers = 10f;
 
     private float _timer;
