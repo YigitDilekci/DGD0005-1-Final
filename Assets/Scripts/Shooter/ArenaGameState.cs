@@ -140,6 +140,7 @@ public class ArenaGameState : NetworkBehaviour
         Player1Score.Value = 0;
         Player2Score.Value = 0;
         RemainingSeconds.Value = matchDurationSeconds;
+        PlayerShooterController.ResetRejectedCheats();
         MatchOver.Value = false;
         StatusMessage.Value = "Match Restarted! Shoot Red Spheres!";
         Feed.Clear();
