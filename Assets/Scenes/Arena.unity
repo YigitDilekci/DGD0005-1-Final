@@ -1153,7 +1153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 283be441ea4461540b38232dadabff17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShooterHud
-  allowHostMode: 0
+  allowHostMode: 1
   serverAddress: 127.0.0.1
   port: 7770
 --- !u!4 &1422993322
