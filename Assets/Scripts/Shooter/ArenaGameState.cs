@@ -36,6 +36,8 @@ public class ArenaGameState : NetworkBehaviour
     public override void OnStartServer()
     {
         RemainingSeconds.Value = matchDurationSeconds;
+        PlayerShooterController.ResetRejectedCheats();
+        RejectedCheats.Value = 0;
     }
 
     private void Update()
