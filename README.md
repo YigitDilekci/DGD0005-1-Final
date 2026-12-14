@@ -2,7 +2,7 @@
 
 **Engine & Networking Versions:**
 - **Unity:** `6000.3.2f1`
-- **FishNet:** `4.7.3R` (Tugboat UDP Transport, Port `7770`)
+- **FishNet:** `4.7.4` (Tugboat UDP Transport, Port `7770`)
 
 **Repository Branches:**
 - `dedicated` — **Part A: Dedicated Server** (`allowHostMode = false`)
